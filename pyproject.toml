@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physops"
+version = "0.1.0"
+
+description = "Engineering-first decision assurance platform integrating physical-system modelling, requirements traceability, verification methodology and architecture trade studies."
+
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+authors = [
+    { name = "Dr Siddharth Kulkarni" }
+]
+
+keywords = [
+    "systems-engineering",
+    "decision-assurance",
+    "requirements-engineering",
+    "trade-study",
+    "battery-systems",
+    "thermal-management",
+    "verification",
+    "physical-ai",
+    "engineering-governance",
+    "digital-engineering"
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Manufacturing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Information Analysis"
+]
+
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "jupyter>=1.1",
+    "notebook>=7.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/drsidd10/physops"
+Repository = "https://github.com/drsidd10/physops"
+Issues = "https://github.com/drsidd10/physops/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["src/physops"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

@@ -1,0 +1,106 @@
+cff-version: 1.2.0
+
+title: "PhysOps"
+
+message: >
+  If you use PhysOps in research, education,
+  engineering studies, architecture evaluations,
+  decision analysis or derivative work, please cite
+  the repository using the metadata contained in this file.
+
+type: software
+
+authors:
+  - family-names: "Kulkarni"
+    given-names: "Siddharth"
+    name-particle: "Dr"
+    orcid: "https://orcid.org/0000-0001-5516-4932"
+
+identifiers:
+  - type: url
+    value: "https://github.com/drsidd10/physops"
+
+repository-code: "https://github.com/drsidd10/physops"
+
+url: "https://github.com/drsidd10/physops"
+
+abstract: >
+  PhysOps is an engineering-first decision-assurance
+  platform integrating physical-system modelling,
+  requirements traceability, verification methodology,
+  compliance assessment and architecture trade studies
+  into a single reproducible workflow.
+
+  The repository provides battery-system and
+  compute-cooling case studies intended to
+  demonstrate engineering best practice in
+  analysing, communicating and justifying
+  complex engineering decisions.
+
+keywords:
+  - systems engineering
+  - decision assurance
+  - requirements engineering
+  - verification
+  - trade studies
+  - battery systems
+  - battery thermal management
+  - compute cooling
+  - engineering governance
+  - physical ai
+
+license: MIT
+
+version: 0.1.0
+
+date-released: 2026-12-04
+
+preferred-citation:
+  type: software
+
+  authors:
+    - family-names: "Kulkarni"
+      given-names: "Siddharth"
+      name-particle: "Dr"
+
+  title: "PhysOps"
+
+  version: "0.1.0"
+
+  date-released: 2026-12-04
+
+  url: "https://github.com/drsidd10/physops"
+
+references:
+  - type: book
+    authors:
+      - family-names: "Hitchins"
+        given-names: "Derek"
+
+    title: "Systems Engineering"
+
+  - type: book
+    authors:
+      - family-names: "Blanchard"
+        given-names: "Benjamin"
+
+      - family-names: "Fabrycky"
+        given-names: "Wolter"
+
+    title: "Systems Engineering and Analysis"
+
+  - type: book
+    authors:
+      - family-names: "INCOSE"
+
+    title: "INCOSE Systems Engineering Handbook"
+
+  - type: book
+    authors:
+      - family-names: "Otto"
+        given-names: "Kevin"
+
+      - family-names: "Wood"
+        given-names: "Kristin"
+
+    title: "Product Design: Techniques in Reverse Engineering and New Product Development"
