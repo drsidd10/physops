@@ -1,0 +1,67 @@
+requirements:
+
+  - requirement_id: REQ-THM-001
+
+    title: Maximum Battery Temperature
+
+    category: Thermal
+
+    description: >
+      Battery temperature shall remain below
+      the allowable operating limit.
+
+    metric: peak_temperature_degc
+
+    operator: <=
+
+    target: 45.0
+
+    unit: degC
+
+    priority: Critical
+
+    rationale: Thermal protection.
+
+  - requirement_id: REQ-SAF-001
+
+    title: Thermal Safety Margin
+
+    category: Safety
+
+    description: >
+      Architecture shall maintain a positive
+      thermal safety margin.
+
+    metric: thermal_margin_degc
+
+    operator: >=
+
+    target: 5.0
+
+    unit: degC
+
+    priority: Critical
+
+    rationale: Safety assurance.
+
+  - requirement_id: REQ-AGE-001
+
+    title: Ageing Exposure
+
+    category: Ageing
+
+    description: >
+      Relative ageing index shall remain
+      below the accepted threshold.
+
+    metric: ageing_index
+
+    operator: <=
+
+    target: 1.0
+
+    unit: "-"
+
+    priority: High
+
+    rationale: Durability.
