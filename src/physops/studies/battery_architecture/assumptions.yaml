@@ -1,0 +1,31 @@
+assumptions:
+
+  - assumption_id: ASM-001
+
+    title: Uniform Heat Generation
+
+    description: >
+      Heat generation assumed spatially uniform.
+
+    rationale: >
+      Supports reduced-order assessment.
+
+  - assumption_id: ASM-002
+
+    title: Constant Ambient Conditions
+
+    description: >
+      Ambient temperature assumed constant.
+
+    rationale: >
+      Enables architecture comparison.
+
+  - assumption_id: ASM-003
+
+    title: Representative Duty Factor
+
+    description: >
+      Duty factors represent average mission usage.
+
+    rationale: >
+      Supports ageing comparison.
