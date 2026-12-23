@@ -1,9 +1,10 @@
-# PhysOps | 120 kW AI-Compute Cooling Architecture Decision Report
+# PhysOps | AI-Compute Cooling Architecture Decision Report
 
 **Study ID:** PHY-CMP-120KW-001  
 **Decision ID:** DEC-CMP-001  
+**Study Type:** Requirements-driven architecture trade study  
 **Classification:** Public synthetic engineering demonstrator  
-**Status:** Model implementation available; numerical report reconciliation required  
+**Status:** Implemented; final numerical decision reconciliation outstanding  
 **Author:** Siddharth Kulkarni, PhD, MBA, CEng MIMechE
 
 ---
@@ -12,84 +13,63 @@
 
 This study investigates cooling architecture selection for a synthetic 120 kW AI-compute rack.
 
-The objective is to demonstrate how thermal-hydraulic modelling, requirements compliance, fault analysis, uncertainty quantification, sensitivity analysis and multi-objective optimisation can support defensible engineering architecture decisions.
+The objective is to demonstrate how physics-based reduced-order modelling, engineering requirements, verification evidence, uncertainty quantification, fault analysis and multi-objective trade studies can support transparent and reproducible architecture decisions.
 
-Three cooling architectures are evaluated:
+Three cooling architectures are assessed:
 
 1. Enhanced air cooling
 2. Direct-to-chip liquid cooling
 3. Single-phase immersion cooling
 
-The study considers 35°C and 45°C inlet-temperature conditions and a 20% coolant-flow imbalance scenario.
+The study evaluates thermal performance, cooling-system energy, implementation cost and operating resilience under elevated inlet temperatures and degraded coolant-flow conditions.
 
-The architecture assessment examines thermal performance, cooling-system resource requirements, implementation cost and resilience under degraded operation.
+The principal operating cases include 35°C and 45°C inlet-temperature conditions and a 20% coolant-flow imbalance.
 
-**Working architecture preference: Direct-to-chip liquid cooling.**
+**Direct-to-chip liquid cooling is the working preferred architecture**, reflecting the intended balance between thermal performance, energy consumption and implementation cost.
 
-This preference reflects the study's intended balance between thermal performance, cooling-system energy and implementation cost.
+The final architecture selection remains subject to reconciliation with the executed flagship notebook's feasibility assessment, Pareto analysis and weighted decision record.
 
-It must not be presented as the final numerically verified selection until the executed decision record from the flagship compute notebook has been reconciled with this report.
+The study demonstrates an engineering decision-assurance methodology, not an experimentally validated cooling-system design.
 
 ---
 
-## 2. Engineering Problem
+## 2. Engineering Context
 
-High-density AI-compute infrastructure introduces significant thermal-management challenges.
+High-density AI-compute infrastructure presents a complex thermal-management problem.
 
-Increasing compute power density creates competing requirements involving:
+As rack power density increases, cooling-system architecture must address several interacting requirements:
 
-- Semiconductor junction temperature
-- Cooling-system thermal resistance
-- Coolant inlet temperature
-- Coolant flow distribution
+- Semiconductor junction-temperature limits
+- Thermal resistance between heat sources and coolant
+- Coolant inlet-temperature constraints
+- Cooling-system energy consumption
+- Coolant-flow distribution
 - Hydraulic pressure losses
-- Pumping and auxiliary energy
+- Pumping and auxiliary power
 - Cooling-system cost
-- Fault tolerance
-- Infrastructure integration
-- Operational reliability
+- Integration complexity
+- Performance under degraded operating conditions
 
-A cooling architecture must be evaluated against the complete set of engineering constraints.
+An architecture with the lowest predicted junction temperature is not necessarily the most appropriate solution.
 
-The lowest-temperature solution is not necessarily the lowest-cost or most energy-efficient architecture.
+The preferred architecture must satisfy mandatory requirements while balancing technical performance, cost, energy consumption and robustness.
 
-PhysOps evaluates these competing objectives through a requirements-driven decision workflow.
+PhysOps addresses this through a traceable engineering decision workflow.
 
 ---
 
-## 3. Study Scope
+## 3. Study Objectives
 
-### Included
+The study has six principal objectives:
 
-- Synthetic 120 kW rack operating point
-- Enhanced air cooling
-- Direct-to-chip liquid cooling
-- Single-phase immersion cooling
-- 35°C and 45°C inlet-temperature cases
-- Reduced-order thermal assessment
-- Cooling-system energy and hydraulic assumptions
-- 20% flow-imbalance fault
-- Junction-temperature screening
-- Requirements compliance
-- Monte Carlo uncertainty
-- Sensitivity analysis
-- Cost and thermal Pareto screening
-- Traceable architecture decision record
+1. Compare three cooling architectures using consistent engineering assumptions.
+2. Evaluate thermal performance at representative operating conditions.
+3. Assess sensitivity to elevated coolant inlet temperature.
+4. Investigate the consequences of a 20% coolant-flow imbalance.
+5. Quantify uncertainty and evaluate architecture robustness.
+6. Produce a reproducible architecture recommendation supported by requirements and verification evidence.
 
-### Excluded
-
-- Detailed server mechanical design
-- Full CFD
-- Detailed manifold network optimisation
-- Experimental cold-plate characterisation
-- Production CDU design
-- Facility-wide thermal modelling
-- Supplier qualification
-- Full facility PUE assessment
-- Water-use effectiveness
-- Production reliability certification
-
-The study is intended for early-stage architecture comparison.
+The study is deliberately limited to early-stage engineering architecture screening.
 
 ---
 
@@ -97,445 +77,401 @@ The study is intended for early-stage architecture comparison.
 
 | Architecture | Principal Advantage | Principal Limitation |
 |---|---|---|
-| Enhanced Air | Familiar infrastructure and lower integration complexity | Increasing thermal limitations at high rack power density |
-| Direct-to-Chip Liquid | Targeted heat removal and potentially lower cooling auxiliary energy | Hydraulic integration, cold-plate design and coolant management |
-| Single-Phase Immersion | Strong thermal coupling and high-density cooling potential | Higher integration complexity and maintenance considerations |
+| Enhanced Air | Familiar infrastructure and comparatively simple integration | Limited thermal capability at high rack power density |
+| Direct-to-Chip Liquid | Targeted heat removal and potential auxiliary-energy advantages | Cold-plate, hydraulic and coolant-distribution complexity |
+| Single-Phase Immersion | Strong thermal coupling and high-density cooling potential | Fluid management, maintenance and integration considerations |
 
-These characteristics describe the architectural trade-offs being investigated.
+These characteristics describe engineering trade-offs rather than experimentally demonstrated rankings.
 
-Their relative importance depends on the declared requirements and synthetic model assumptions.
+The final comparison depends on the declared model parameters and requirements.
 
 ---
 
 ## 5. Operating Scenarios
 
-The flagship study evaluates the following engineering conditions.
+The flagship study investigates the following conditions.
 
-| Scenario | Operating Condition | Engineering Objective |
+| Scenario | Description | Engineering Purpose |
 |---|---|---|
-| Nominal | Baseline cooling operation | Establish architecture performance |
-| Warm Water | 35°C inlet condition | Evaluate elevated inlet-temperature operation |
-| High Inlet Temperature | 45°C inlet condition | Evaluate thermal-margin reduction |
-| Flow Imbalance | 20% coolant-flow imbalance | Assess degraded hydraulic distribution |
-| Uncertainty | Sampled operating and model parameters | Evaluate decision robustness |
+| Nominal | Reference operating condition | Establish baseline performance |
+| Warm Water | 35°C inlet condition | Evaluate elevated cooling-boundary temperature |
+| High Inlet Temperature | 45°C inlet condition | Assess reduced thermal margin |
+| Flow Imbalance | 20% coolant-flow imbalance | Investigate degraded cooling |
+| Uncertainty | Sampled operating and model parameters | Assess robustness of architecture selection |
 
-The 20% flow-imbalance case is a screening fault assumption.
+The 20% flow-imbalance condition is a synthetic fault assumption.
 
-It is not a demonstrated failure rate or validated worst-case fault.
+It does not represent a measured failure frequency or validated worst-case condition.
 
 ---
 
-## 6. Thermal Assessment Methodology
+## 6. Thermal Assessment
 
-The compute notebook implements reduced-order thermal relationships for architecture screening.
+### 6.1 Modelling Approach
 
-The engineering assessment considers:
+The flagship notebook uses reduced-order thermal relationships to estimate architecture performance.
 
-- Heat generation
-- Thermal resistance
-- Coolant inlet temperature
-- Junction-temperature prediction
-- Thermal operating margin
-- Cooling-system performance
+The governing engineering relationships consider:
 
-A representative reduced-order relationship is:
+- Applied thermal load
+- Effective thermal resistance
+- Coolant or cooling-boundary temperature
+- Junction-temperature response
+- Remaining thermal margin
 
-**Tjunction = Tinlet + Q × Reffective**
+A representative thermal-resistance relationship is:
+
+**Tjunction = Tboundary + Q × Reffective**
 
 Where:
 
-- Tjunction = predicted semiconductor junction temperature
-- Tinlet = relevant cooling boundary temperature
-- Q = thermal load associated with the assessed resistance network
+- Tjunction = predicted junction temperature
+- Tboundary = relevant cooling-boundary temperature
+- Q = heat load associated with the resistance network
 - Reffective = effective thermal resistance
 
-The exact implementation and definitions of the thermal network are governed by the executable compute notebook.
+The exact thermal-network implementation remains defined by the executable flagship notebook.
 
-This report does not assume that the simplified reference model in notebook 03 is numerically interchangeable with the flagship compute model.
+### 6.2 Engineering Interpretation
 
-### Engineering Interpretation
+The following physical relationships are expected:
 
-Increasing inlet temperature reduces the available thermal margin.
+- Increasing cooling-boundary temperature increases predicted junction temperature.
+- Increasing effective thermal resistance reduces thermal margin.
+- Reduced cooling effectiveness can increase junction temperature.
+- Architecture feasibility depends on satisfying the declared temperature constraints.
 
-Increasing effective thermal resistance increases predicted junction temperature.
-
-Reduced coolant-flow effectiveness can increase thermal resistance and therefore junction temperature.
-
-These relationships provide important model-verification expectations.
-
----
-
-## 7. Thermal Performance and Compliance
-
-The principal thermal assessment evaluates the ability of each architecture to satisfy the declared junction-temperature requirement.
-
-The analysis must distinguish:
-
-1. Nominal predicted temperature.
-2. High-inlet-temperature predicted temperature.
-3. Faulted predicted temperature.
-4. Remaining thermal margin.
-5. Uncertainty-adjusted temperature.
-
-### Required Evidence
-
-| Evidence | Authoritative Source |
-|---|---|
-| Nominal junction temperature | Compute notebook scenario results |
-| 35°C inlet result | Compute notebook scenario results |
-| 45°C inlet result | Compute notebook scenario results |
-| Thermal margin | Requirements compliance output |
-| Faulted junction temperature | Flow-imbalance assessment |
-| P95 junction temperature | Monte Carlo results |
-
-**Numerical reconciliation status:** The available notebook copy contains calculation code but no saved execution outputs. Accordingly, numerical values are intentionally not reproduced here without an executed result record.
-
-This prevents the publication of unsupported temperatures or compliance margins.
+These relationships support numerical verification but do not establish experimental accuracy.
 
 ---
 
-## 8. Hydraulic and Cooling-System Assessment
+## 7. Thermal-Hydraulic Considerations
 
-Direct liquid cooling introduces hydraulic design considerations beyond thermal resistance alone.
+Liquid-cooling architecture assessment requires consideration of thermal and hydraulic performance.
 
-Relevant engineering quantities include:
+Relevant quantities include:
 
-- Coolant mass flow
-- Volumetric flow
-- Pressure drop
-- Pumping power
-- Cold-plate resistance
-- Flow distribution
+- Coolant mass-flow rate
+- Coolant volumetric-flow rate
+- Coolant specific heat capacity
 - Coolant temperature rise
+- Pressure drop
+- Hydraulic pumping power
+- Pump efficiency
+- Cold-plate thermal resistance
 
-The underlying physical relationships include:
+Two fundamental relationships are:
 
-**Q = ṁ × cp × ΔT**
+**Heat transfer:**
 
-and
+Q = ṁ × cp × ΔT
 
-**Phydraulic = Δp × V̇**
+**Hydraulic power:**
+
+Phydraulic = Δp × V̇
 
 Where:
 
-- Q = transferred heat
 - ṁ = coolant mass-flow rate
-- cp = specific heat capacity
+- cp = coolant specific heat capacity
 - ΔT = coolant temperature rise
 - Δp = pressure difference
-- V̇ = volumetric flow rate
+- V̇ = volumetric-flow rate
 
-Pump electrical power additionally depends on pump efficiency.
+These equations provide independent physical consistency checks.
 
-These relationships provide useful independent checks of thermal-hydraulic consistency.
+Their inclusion does not imply that the reusable PhysOps compute package currently implements a fully coupled thermal-hydraulic solver.
 
-However, their inclusion in this report does not imply that the current reusable PhysOps compute package fully implements coupled hydraulic calculations.
-
-### Outstanding Verification
-
-- Coolant energy-balance consistency
-- Flow-rate unit conversion
-- Pressure-drop assumptions
-- Pump efficiency
-- Hydraulic power
-- Cold-plate performance
-- Flow-maldistribution sensitivity
-
-The hydraulic assumptions require independent verification before physical-performance claims can be made.
+Detailed hydraulic verification remains outstanding.
 
 ---
 
-## 9. Flow-Imbalance Fault Assessment
+## 8. Cooling-Fault Assessment
 
-The study includes a 20% coolant-flow imbalance scenario.
+The study considers a 20% coolant-flow imbalance.
 
-The purpose is to evaluate whether architecture selection changes when cooling distribution deteriorates.
+The objective is to investigate whether an architecture that satisfies nominal thermal requirements retains sufficient performance under degraded coolant distribution.
 
-The analysis should establish:
+The assessment considers:
 
-1. Predicted junction-temperature increase.
-2. Remaining thermal margin.
-3. Requirements compliance under degraded operation.
-4. Architecture ranking under the fault condition.
-5. Sensitivity to the assumed flow-loss mechanism.
+1. Change in predicted junction temperature.
+2. Reduction in thermal margin.
+3. Requirements compliance.
+4. Architecture sensitivity.
+5. Potential changes in decision ranking.
 
-### Engineering Interpretation
+A nominally compliant architecture may become unsuitable under degraded operation.
 
-An architecture may satisfy nominal thermal requirements while becoming non-compliant during degraded operation.
+Consequently, architecture selection must consider faulted performance rather than nominal temperature alone.
 
-Consequently, nominal temperature alone is insufficient for a defensible architecture recommendation.
-
-Fault-response evidence should be considered alongside nominal performance.
-
-The model does not establish fault-detection capability, system availability or operational reliability.
+The fault analysis does not establish operational reliability, diagnostic coverage or safety certification.
 
 ---
 
-## 10. Cost and Auxiliary-Energy Trade-Offs
+## 9. Auxiliary Energy and Cost
 
-Cooling architecture selection involves both implementation expenditure and operating-energy implications.
+Cooling-system architecture influences both implementation cost and operating energy.
 
-### Cost Considerations
+### 9.1 Cost Considerations
+
+The comparative assessment considers synthetic assumptions associated with:
 
 - Cooling hardware
-- Cold plates or immersion equipment
-- Coolant distribution infrastructure
+- Liquid distribution equipment
+- Cold plates or immersion systems
 - Pumps and heat exchangers
 - Integration complexity
-- Maintenance assumptions
+- Maintenance requirements
 
-### Energy Considerations
+These are architecture-screening assumptions rather than supplier quotations.
 
-- Pumping power
-- Fan power
-- Heat-rejection requirements
-- Auxiliary electrical consumption
-- Continuous operating duty
+### 9.2 Energy Considerations
 
-For a constant auxiliary load:
+Auxiliary-energy assessment considers cooling-related electrical consumption.
+
+For constant auxiliary power:
 
 **Annual auxiliary energy (MWh) = Auxiliary power (kW) × 8.76**
 
-This assumes 8,760 operating hours annually.
+This assumes continuous operation for 8,760 hours annually.
 
-### Decision Implication
+The result represents auxiliary electrical energy, not total rack energy or facility PUE.
 
-Direct-to-chip liquid cooling may provide a favourable balance between thermal performance and auxiliary-energy consumption.
+### 9.3 Engineering Trade-Off
 
-Immersion may offer additional thermal margin but with different cost and integration assumptions.
+Enhanced air cooling may reduce integration complexity but faces thermal constraints at high rack power density.
 
-Enhanced air cooling provides a useful comparison baseline but may become constrained by the thermal requirements of high-density compute systems.
+Direct-to-chip liquid cooling offers a potentially favourable balance between targeted heat removal and auxiliary-energy consumption.
 
-The final ranking must follow the executed cost and energy calculations rather than these qualitative expectations.
+Immersion cooling may provide additional thermal capability but introduces different cost and operational considerations.
+
+The actual ranking must follow the executed model results.
 
 ---
 
-## 11. Monte Carlo Uncertainty Assessment
+## 10. Uncertainty Quantification
 
-The compute notebook includes Monte Carlo analysis to investigate the influence of uncertain operating and model parameters.
+The flagship notebook includes Monte Carlo analysis to investigate the influence of uncertain engineering parameters.
 
-The analysis considers uncertainty in the engineering inputs and evaluates the resulting distribution of thermal performance.
+The uncertainty assessment considers distributions of model inputs and resulting thermal performance.
 
-### Required Outputs
+Principal outputs include:
 
 - P05 junction temperature
 - P50 junction temperature
 - P95 junction temperature
-- Probability of satisfying the thermal requirement
-- Thermal-margin distribution
-- Architecture ranking under uncertainty
+- Requirements compliance probability
+- Thermal-margin robustness
+- Architecture ranking
+
+The analysis distinguishes nominal compliance from performance under uncertain conditions.
 
 ### Interpretation
 
-A design with an acceptable nominal junction temperature may have insufficient margin at the upper end of its predicted temperature distribution.
+A design satisfying a nominal thermal limit may have insufficient margin under unfavourable operating conditions.
 
-The P95 result provides an additional screening measure.
+P95 temperature provides a useful screening metric.
 
-However, P95 is conditional on the assumed input distributions and model structure.
+However, calculated probabilities remain conditional on the assumed distributions and model structure.
 
-It is not an experimentally established operating guarantee.
-
-### Cross-Domain Reference
-
-`notebooks/03_uncertainty_and_sensitivity.ipynb`
-
-The third notebook independently demonstrates uncertainty propagation and decision screening.
-
-Its synthetic surrogate results must not be substituted for the flagship compute notebook's numerical outputs.
+They must not be interpreted as measured field reliability.
 
 ---
 
-## 12. Sensitivity Analysis
+## 11. Sensitivity Analysis
 
-Sensitivity analysis identifies the engineering parameters most influential in the architecture assessment.
+Sensitivity analysis identifies which assumptions most strongly influence predicted thermal performance.
 
-Relevant parameters include:
+Relevant variables include:
 
 - Inlet temperature
-- Thermal resistance
+- Effective thermal resistance
 - Thermal load
-- Coolant flow
+- Coolant-flow distribution
 - Hydraulic losses
 - Auxiliary power
-- Cost assumptions
-
-### Engineering Value
-
-Sensitivity results help identify:
-
-1. Parameters requiring improved measurement.
-2. Assumptions that dominate predicted performance.
-3. Architecture vulnerabilities.
-4. Areas where model fidelity should be improved.
-5. Parameters that materially influence the final recommendation.
-
-The ranking of sensitivity drivers must be taken from the executed study.
-
-No empirical parameter importance is claimed without supporting results.
-
----
-
-## 13. Requirements Compliance
-
-The compute study follows a requirements-driven workflow.
-
-### Principal Requirement Categories
-
-| Category | Engineering Objective | Evidence |
-|---|---|---|
-| Thermal | Junction-temperature limit | Thermal assessment |
-| Operating Conditions | 35°C and 45°C cases | Scenario comparison |
-| Hydraulic | Cooling-system performance | Flow and pressure assumptions |
-| Fault Tolerance | 20% flow imbalance | Fault assessment |
-| Energy | Auxiliary-energy performance | Power calculations |
-| Cost | Implementation and operating trade-offs | Cost model |
-| Uncertainty | Robustness under parameter variation | Monte Carlo analysis |
-| Decision | Traceable architecture selection | Decision record |
-
-The exact requirement identifiers, limits and operators must remain those defined in the flagship notebook's `REQUIREMENTS` table.
-
-This report does not create additional acceptance criteria.
-
----
-
-## 14. Pareto and Multi-Objective Decision Analysis
-
-The flagship study considers architecture performance across competing objectives.
-
-Relevant objectives include:
-
-- Thermal margin
-- Junction-temperature risk
-- Auxiliary-energy consumption
 - Implementation cost
-- Fault resilience
 
-### Decision Process
+Sensitivity analysis supports decisions about:
 
-**Step 1: Requirements Screening**
+1. Which parameters require improved measurement.
+2. Which assumptions dominate uncertainty.
+3. Which architecture is most vulnerable to operating changes.
+4. Where additional model fidelity would provide value.
+5. Whether the preferred architecture is sensitive to uncertain inputs.
 
-Reject architectures that fail the declared hard constraints.
-
-**Step 2: Pareto Analysis**
-
-Identify feasible alternatives that are not dominated across the selected objectives.
-
-**Step 3: Weighted Decision Assessment**
-
-Rank feasible alternatives using the disclosed objective weights.
-
-**Step 4: Fault and Uncertainty Review**
-
-Assess whether the recommendation remains defensible under degraded and uncertain conditions.
-
-**Step 5: Decision Record**
-
-Document the selected architecture, assumptions, evidence and limitations.
-
-This process makes the recommendation reproducible and open to challenge.
+The numerical ranking of sensitivity drivers remains governed by the executed notebook.
 
 ---
 
-## 15. Architecture Recommendation
+## 12. Requirements Compliance
+
+PhysOps evaluates architecture feasibility against explicitly defined engineering requirements.
+
+| Requirement Category | Objective | Evidence |
+|---|---|---|
+| Thermal Performance | Satisfy junction-temperature limits | Thermal assessment |
+| Operating Conditions | Evaluate 35°C and 45°C cases | Scenario results |
+| Hydraulic Performance | Assess cooling-system behaviour | Thermal-hydraulic calculations |
+| Fault Response | Evaluate 20% flow imbalance | Fault analysis |
+| Energy | Compare auxiliary consumption | Energy calculations |
+| Cost | Compare implementation assumptions | Cost model |
+| Uncertainty | Evaluate robustness | Monte Carlo results |
+| Decision | Support architecture selection | Decision record |
+
+The exact requirement identifiers, limits and comparison operators are maintained in the flagship notebook's requirements table.
+
+No additional acceptance criteria are introduced by this report.
+
+---
+
+## 13. Pareto and Multi-Objective Assessment
+
+Architecture selection follows a structured process.
+
+### Stage 1: Feasibility Screening
+
+Architectures are assessed against mandatory engineering requirements.
+
+Non-compliant alternatives are excluded from the feasible decision set.
+
+### Stage 2: Pareto Screening
+
+Feasible alternatives are evaluated against competing objectives.
+
+A Pareto-efficient architecture cannot be improved in one selected objective without deterioration in another.
+
+### Stage 3: Weighted Ranking
+
+The flagship notebook applies its disclosed objective weights to rank feasible alternatives.
+
+### Stage 4: Robustness Assessment
+
+The preferred architecture is reviewed against uncertainty and degraded operating conditions.
+
+### Stage 5: Decision Record
+
+The final recommendation is documented with:
+
+- Selected architecture
+- Engineering assumptions
+- Requirements evidence
+- Thermal performance
+- Fault response
+- Uncertainty results
+- Cost and energy trade-offs
+- Known limitations
+
+This process enables the engineering recommendation to be reproduced and challenged.
+
+---
+
+## 14. Architecture Decision
+
+**Decision ID:** DEC-CMP-001
 
 ### Working Preference: Direct-to-Chip Liquid Cooling
 
 Direct-to-chip liquid cooling is the leading architecture hypothesis because it offers a potentially favourable balance of:
 
-- Thermal performance
+- Targeted thermal management
 - High-density cooling capability
 - Auxiliary-energy consumption
 - System integration
 - Implementation cost
 
-### Enhanced Air
+### Alternative 1: Enhanced Air
 
-Retained as the lower-complexity architecture comparator.
+Enhanced air cooling provides a useful baseline but may be constrained by the thermal demands of the 120 kW rack.
 
-Its suitability must be established against the 120 kW thermal requirements.
+### Alternative 2: Single-Phase Immersion
 
-### Single-Phase Immersion
+Immersion cooling may provide stronger thermal performance but introduces different cost, maintenance and integration assumptions.
 
-Retained as the alternative offering potentially stronger thermal performance, subject to cost, maintenance and integration assumptions.
+### Decision Status
 
-### Decision Qualification
+**Final numerical selection pending reconciliation.**
 
-The final selected architecture must be obtained from the executed `DEC-CMP-001` decision record.
+The executed `DEC-CMP-001` decision record is authoritative.
 
-The notebook's actual feasibility screening, Pareto results and weighted ranking take precedence over the working preference stated here.
+The final architecture must satisfy the notebook's hard constraints and decision-ranking methodology.
 
-**Current report status: Decision pending numerical reconciliation.**
+The working preference must not override a different result produced by the executed model.
 
 ---
 
-## 16. Engineering Verification
+## 15. Engineering Verification
 
-The following checks are necessary to support the compute architecture study:
+The study's verification evidence should establish:
 
-| Verification Activity | Expected Evidence |
+| Verification Activity | Purpose |
 |---|---|
-| Thermal calculation consistency | Numerical or analytical reference |
-| Energy conservation | Heat-balance residual |
-| Thermal resistance | Units and physical consistency |
-| Flow conversion | Mass/volume-flow consistency |
-| Hydraulic power | Pressure-flow-power relationship |
-| Temperature monotonicity | Increased inlet temperature does not improve junction temperature |
-| Fault directionality | Degraded cooling does not artificially improve thermal performance |
-| Requirements evaluation | Correct pass/fail classification |
-| Monte Carlo reproducibility | Fixed-seed repeatability |
-| Pareto implementation | Correct dominance classification |
+| Thermal calculation consistency | Check numerical implementation |
+| Energy-balance consistency | Assess conservation relationships |
+| Thermal-resistance verification | Confirm units and model behaviour |
+| Flow conversion | Check hydraulic quantities |
+| Pumping-power consistency | Check pressure-flow relationships |
+| Temperature monotonicity | Verify expected thermal response |
+| Fault directionality | Confirm degraded cooling does not improve performance artificially |
+| Requirements evaluation | Verify pass/fail classification |
+| Monte Carlo reproducibility | Confirm deterministic sampling |
+| Pareto verification | Confirm correct dominance logic |
 
-These checks establish software and model consistency only where implemented and passed.
+These checks provide software and numerical verification where implemented and passed.
 
-They do not replace experimental validation.
+They do not establish physical-model validation.
 
 ---
 
-## 17. Technical Limitations
+## 16. Limitations
 
 The principal limitations are:
 
 1. Synthetic architecture parameters.
 2. Reduced-order thermal modelling.
-3. Unvalidated cold-plate performance assumptions.
-4. Simplified hydraulic behaviour.
-5. Limited flow-distribution representation.
-6. Uncalibrated fault severity.
-7. Synthetic cost assumptions.
-8. Uncalibrated uncertainty distributions.
+3. Unvalidated cold-plate thermal-resistance assumptions.
+4. Simplified hydraulic representation.
+5. Limited coolant-flow distribution modelling.
+6. Synthetic fault assumptions.
+7. Uncalibrated uncertainty distributions.
+8. Illustrative implementation costs.
 9. No experimental junction-temperature correlation.
 10. No production hardware qualification.
 
-The reusable PhysOps compute package and the flagship notebook also require model-consistency review before their numerical results can be treated as interchangeable.
+The reusable PhysOps compute package and flagship notebook also contain different modelling formulations.
+
+Their outputs must not be presented as interchangeable without explicit reconciliation.
 
 ---
 
-## 18. Model Validation and Maturation
+## 17. Outstanding Engineering Validation
 
 Future validation should prioritise:
 
-1. Supplier cold-plate thermal-resistance data.
-2. Independent coolant energy-balance benchmarks.
-3. Pressure-drop and pump-performance data.
-4. Coolant property variation with temperature.
-5. Flow-distribution verification.
-6. Independent junction-temperature reference cases.
-7. Transient cooling-fault response.
-8. Uncertainty-distribution calibration.
-9. Cost-model validation.
-10. Notebook-to-package consistency.
+- Independent thermal benchmarks
+- Supplier cold-plate performance data
+- Coolant energy-balance verification
+- Pressure-drop and pumping-power validation
+- Flow-distribution assessment
+- Temperature-dependent coolant properties
+- Transient fault-response analysis
+- Experimental junction-temperature comparison
+- Cost-model validation
+- Notebook-to-package consistency
 
-These are future validation activities, not prerequisites for publishing a clearly labelled synthetic methods demonstrator.
+These activities are documented technical debt.
+
+They do not prevent publication of a clearly labelled synthetic architecture-screening demonstrator.
 
 ---
 
-## 19. Reproducibility and Evidence Sources
+## 18. Reproducibility and Evidence
 
-### Primary Executable Evidence
+### Primary Executable Study
 
 `notebooks/02_compute_cooling_trade_study.ipynb`
 
-### Cross-Domain Uncertainty Demonstrator
+### Supporting Uncertainty Demonstrator
 
 `notebooks/03_uncertainty_and_sensitivity.ipynb`
 
@@ -549,31 +485,31 @@ These are future validation activities, not prerequisites for publishing a clear
 2. Open the flagship compute notebook.
 3. Restart the Python kernel.
 4. Execute all cells.
-5. Confirm that verification checks pass.
-6. Review the requirements compliance table.
-7. Inspect nominal and faulted thermal results.
-8. Review Monte Carlo and sensitivity outputs.
-9. Confirm Pareto screening and weighted ranking.
-10. Compare the final `DEC-CMP-001` decision record with this report.
+5. Confirm successful numerical verification.
+6. Inspect the requirements compliance results.
+7. Review nominal and faulted thermal performance.
+8. Inspect Monte Carlo and sensitivity outputs.
+9. Review Pareto screening and weighted ranking.
+10. Confirm the final `DEC-CMP-001` decision record.
 
-The executed notebook is the authoritative numerical evidence source.
-
----
-
-## 20. Final Engineering Conclusion
-
-The PhysOps compute-cooling study demonstrates a structured approach to architecture decision assurance for high-density AI infrastructure.
-
-It combines thermal-hydraulic considerations, operating scenarios, fault assessment, requirements compliance, uncertainty analysis and multi-objective trade-offs.
-
-Direct-to-chip liquid cooling is the working preferred architecture, but the final selection must be confirmed against the executed flagship notebook.
-
-The study provides a transparent, reproducible architecture-screening methodology.
-
-It does not establish experimentally validated thermal performance, production reliability or a qualified cooling-system design.
+The executed notebook remains the authoritative numerical evidence.
 
 ---
 
-**Author:** Siddharth Kulkarni, PhD, MBA, CEng MIMechE  
-**Project:** PhysOps  
-**Repository:** https://github.com/drsidd10
+## 19. Engineering Conclusion
+
+The PhysOps compute-cooling demonstrator illustrates how requirements-driven engineering, reduced-order physical modelling, uncertainty analysis, fault screening and multi-objective trade studies can support transparent architecture decisions.
+
+Direct-to-chip liquid cooling remains the working preferred architecture, subject to final numerical reconciliation.
+
+The study demonstrates a reproducible engineering decision-assurance methodology.
+
+It does not constitute experimentally validated thermal performance, production qualification or operational reliability certification.
+
+---
+
+**Siddharth Kulkarni, PhD, MBA, CEng MIMechE**
+
+PhysOps | Engineering Decision Assurance
+
+Repository: https://github.com/drsidd10
